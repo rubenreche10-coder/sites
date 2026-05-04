@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RechDesigner — Intranet</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0f0f0f;
+    --white: #f9f6f1;
+    --cream: #f0ebe2;
+    --accent: #c8503a;
+    --accent2: #2a5c7d;
+    --mid: #7a7268;
+    --border: #e0dbd2;
+    --card: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ─── HEADER ─── */
+  .site-header {
+    background: var(--black);
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header-banner {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+    opacity: 0.55;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  }
+
+  .header-banner-placeholder {
+    width: 100%;
+    height: 260px;
+    background: linear-gradient(135deg, #1c1c1c 0%, #2a2a2a 50%, #111 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .header-banner-placeholder::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 30px,
+      rgba(255,255,255,0.02) 30px,
+      rgba(255,255,255,0.02) 60px
+    );
+  }
+
+  .header-content {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 32px 48px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.85));
+  }
+
+  .logo-row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 8px;
+  }
+
+  .logo-mark {
+    width: 52px;
+    height: 52px;
+    background: var(--accent);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    color: white;
+    letter-spacing: -1px;
+    flex-shrink: 0;
+  }
+
+  .logo-text {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 28px;
+    letter-spacing: -0.5px;
+    color: #ffffff;
+  }
+
+  .logo-text span {
+    color: var(--accent);
+  }
+
+  .header-tagline {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  /* ─── NAV ─── */
+  .top-nav {
+    background: var(--black);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 0 48px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow-x: auto;
+  }
+
+  .top-nav a {
+    text-decoration: none;
+    color: rgba(255,255,255,0.6);
+    font-size: 13px;
+    font-weight: 400;
+    padding: 14px 18px;
+    display: block;
+    white-space: nowrap;
+    transition: color 0.15s;
+    border-bottom: 2px solid transparent;
+  }
+
+  .top-nav a:hover, .top-nav a.active {
+    color: #ffffff;
+    border-bottom-color: var(--accent);
+  }
+
+  /* ─── MAIN LAYOUT ─── */
+  .page-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 32px 80px;
+  }
+
+  /* ─── SECTION TITLES ─── */
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--black);
+    margin-bottom: 24px;
+  }
+
+  .section-divider {
+    width: 40px;
+    height: 3px;
+    background: var(--accent);
+    margin-bottom: 32px;
+    border-radius: 2px;
+  }
+
+  section { margin-bottom: 64px; }
+
+  /* ─── VALORES ─── */
+  .valores-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .valor-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .valor-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--accent);
+  }
+
+  .valor-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .valor-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+
+  .valor-desc {
+    font-size: 13px;
+    color: var(--mid);
+    line-height: 1.55;
+  }
+
+  /* ─── ACCESO RÁPIDO ─── */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+  }
+
+  .tool-link {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 18px;
+    text-decoration: none;
+    color: var(--black);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: border-color 0.15s, box-shadow 0.15s, transform 0.12s;
+  }
+
+  .tool-link:hover {
+    border-color: var(--accent);
+    box-shadow: 0 4px 16px rgba(200, 80, 58, 0.12);
+    transform: translateY(-2px);
+  }
+
+  .tool-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .tool-icon.cal { background: #e8f4fd; }
+  .tool-icon.drive { background: #e8f8ee; }
+  .tool-icon.trello { background: #e8f0fc; }
+  .tool-icon.web { background: #fef3e8; }
+  .tool-icon.social { background: #fce8f3; }
+  .tool-icon.blog { background: #f0ede8; }
+
+  .tool-info { min-width: 0; }
+
+  .tool-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.3;
+    margin-bottom: 2px;
+  }
+
+  .tool-desc {
+    font-size: 12px;
+    color: var(--mid);
+  }
+
+  /* ─── DRIVE ─── */
+  .drive-folders {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .folder-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--black);
+    transition: border-color 0.15s;
+  }
+
+  .folder-card:hover { border-color: var(--accent2); }
+
+  .folder-icon { font-size: 28px; margin-bottom: 8px; display: block; }
+
+  .folder-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+  }
+
+  /* ─── DIRECTORIO TRABAJADORES ─── */
+  .workers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .worker-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: white;
+  }
+
+  .av-red { background: #c8503a; }
+  .av-blue { background: #2a5c7d; }
+  .av-green { background: #3a7d5c; }
+  .av-purple { background: #6b4a9e; }
+  .av-amber { background: #b07830; }
+  .av-teal { background: #2a7d7d; }
+
+  .worker-info { min-width: 0; }
+
+  .worker-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 2px;
+  }
+
+  .worker-role {
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .worker-contact {
+    font-size: 12px;
+    color: var(--mid);
+    line-height: 1.7;
+  }
+
+  .worker-contact a {
+    color: var(--accent2);
+    text-decoration: none;
+  }
+
+  /* ─── DIRECTORIO CLIENTES ─── */
+  .clients-table-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  thead tr {
+    background: var(--black);
+    color: var(--white);
+  }
+
+  thead th {
+    padding: 12px 18px;
+    text-align: left;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.1s;
+  }
+
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--cream); }
+
+  tbody td {
+    padding: 12px 18px;
+    color: var(--black);
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .badge-active { background: #e8f8ee; color: #2a6a3a; }
+  .badge-prospect { background: #fef3e8; color: #8a5010; }
+  .badge-inactive { background: #f5f0ec; color: #7a7268; }
+
+  /* ─── FOOTER ─── */
+  .site-footer {
+    background: var(--black);
+    color: rgba(255,255,255,0.45);
+    text-align: center;
+    padding: 28px;
+    font-size: 12px;
+  }
+
+  .site-footer strong {
+    color: rgba(255,255,255,0.7);
+    font-family: 'Syne', sans-serif;
+  }
+
+  /* ─── IMG PLACEHOLDER NOTE ─── */
+  .img-note {
+    background: #fff8f0;
+    border: 1px dashed #e0a070;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 12px;
+    color: #a06030;
+    margin-bottom: 24px;
+    display: inline-block;
+  }
+
+  @media (max-width: 640px) {
+    .header-content { padding: 20px 24px; }
+    .page-wrapper { padding: 32px 20px 60px; }
+    .top-nav { padding: 0 20px; }
+    .logo-text { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header class="site-header">
+  <div class="header-banner-placeholder">
+    <!-- REEMPLAZA ESTA DIV POR: <img src="tu-imagen.jpg" class="header-banner" alt="RechDesigner"> -->
+  </div>
+  <div class="header-content">
+    <div class="logo-row">
+      <div class="logo-mark">RD</div>
+      <div class="logo-text">Rech<span>Designer</span></div>
+    </div>
+    <p class="header-tagline">Intranet corporativa · Equipo interno</p>
+  </div>
+</header>
+
+<!-- ═══ NAV ═══ -->
+<nav class="top-nav">
+  <a href="#inicio" class="active">Inicio</a>
+  <a href="#herramientas">Herramientas</a>
+  <a href="#drive">Drive</a>
+  <a href="#directorio">Directorio</a>
+  <a href="#clientes">Clientes</a>
+</nav>
+
+<!-- ═══ CONTENIDO ═══ -->
+<main class="page-wrapper">
+
+  <!-- BIENVENIDA -->
+  <section id="inicio">
+    <div class="section-label">Bienvenida</div>
+    <h1 class="section-title">Página de inicio</h1>
+    <div class="section-divider"></div>
+
+    <div class="img-note">
+      📷 Imagen corporativa de cabecera — sustituye el fondo negro del header por tu imagen de empresa en la etiqueta comentada dentro de <code>.header-banner-placeholder</code>
+    </div>
+
+    <!-- VALORES -->
+    <div class="section-label">Quiénes somos</div>
+    <h2 class="section-title" style="font-size:18px; margin-bottom:20px;">Valores de RechDesigner</h2>
+    <div class="valores-grid">
+      <div class="valor-card">
+        <span class="valor-icon">✦</span>
+        <div class="valor-title">Creatividad</div>
+        <p class="valor-desc">Buscamos soluciones visuales originales y relevantes para cada proyecto y cliente.</p>
+      </div>
+      <div class="valor-card">
+        <span class="valor-icon">◈</span>
+        <div class="valor-title">Excelencia</div>
+        <p class="valor-desc">El detalle importa. Cada entrega refleja el máximo estándar de calidad en diseño.</p>
+      </div>
+      <div class="valor-card">
+        <span class="valor-icon">⬡</span>
+        <div class="valor-title">Colaboración</div>
+        <p class="valor-desc">Trabajamos en equipo con clientes y entre departamentos para alcanzar mejores resultados.</p>
+      </div>
+      <div class="valor-card">
+        <span class="valor-icon">◎</span>
+        <div class="valor-title">Transparencia</div>
+        <p class="valor-desc">Comunicación honesta con el equipo y nuestros clientes en cada fase del proyecto.</p>
+      </div>
+      <div class="valor-card">
+        <span class="valor-icon">⟡</span>
+        <div class="valor-title">Innovación</div>
+        <p class="valor-desc">Exploramos nuevas tendencias y herramientas para mantenernos a la vanguardia del sector.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACCESO RÁPIDO A HERRAMIENTAS -->
+  <section id="herramientas">
+    <div class="section-label">Acceso rápido</div>
+    <h2 class="section-title">Herramientas del equipo</h2>
+    <div class="section-divider"></div>
+
+    <div class="tools-grid">
+      <a href="https://calendar.google.com" target="_blank" class="tool-link">
+        <div class="tool-icon cal">📅</div>
+        <div class="tool-info">
+          <div class="tool-name">Calendario</div>
+          <div class="tool-desc">Google Calendar compartido</div>
+        </div>
+      </a>
+
+      <a href="https://trello.com" target="_blank" class="tool-link">
+        <div class="tool-icon trello">📋</div>
+        <div class="tool-info">
+          <div class="tool-name">Plan de Marketing</div>
+          <div class="tool-desc">Tablero Trello</div>
+        </div>
+      </a>
+
+      <a href="https://www.rechdesigner.com" target="_blank" class="tool-link">
+        <div class="tool-icon web">🌐</div>
+        <div class="tool-info">
+          <div class="tool-name">Página web</div>
+          <div class="tool-desc">rechdesigner.com</div>
+        </div>
+      </a>
+
+      <a href="https://instagram.com/rechdesigner" target="_blank" class="tool-link">
+        <div class="tool-icon social">📱</div>
+        <div class="tool-info">
+          <div class="tool-name">Redes sociales</div>
+          <div class="tool-desc">Instagram · LinkedIn</div>
+        </div>
+      </a>
+
+      <a href="https://blog.rechdesigner.com" target="_blank" class="tool-link">
+        <div class="tool-icon blog">✏️</div>
+        <div class="tool-info">
+          <div class="tool-name">Blog</div>
+          <div class="tool-desc">Novedades del sector</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- GOOGLE DRIVE -->
+  <section id="drive">
+    <div class="section-label">Almacenamiento</div>
+    <h2 class="section-title">Drive del equipo</h2>
+    <div class="section-divider"></div>
+    <p style="color: var(--mid); margin-bottom: 16px; font-size: 14px;">Accede a los documentos de tu departamento en Google Drive.</p>
+
+    <div class="drive-folders">
+      <a href="https://drive.google.com" target="_blank" class="folder-card">
+        <span class="folder-icon">📁</span>
+        <div class="folder-name">Compras</div>
+      </a>
+      <a href="https://drive.google.com" target="_blank" class="folder-card">
+        <span class="folder-icon">📁</span>
+        <div class="folder-name">Vendes</div>
+      </a>
+      <a href="https://drive.google.com" target="_blank" class="folder-card">
+        <span class="folder-icon">📁</span>
+        <div class="folder-name">RRHH</div>
+      </a>
+      <a href="https://drive.google.com" target="_blank" class="folder-card">
+        <span class="folder-icon">📁</span>
+        <div class="folder-name">Diseño</div>
+      </a>
+      <a href="https://drive.google.com" target="_blank" class="folder-card">
+        <span class="folder-icon">📁</span>
+        <div class="folder-name">Marketing</div>
+      </a>
+      <a href="https://drive.google.com" target="_blank" class="folder-card">
+        <span class="folder-icon">📁</span>
+        <div class="folder-name">General</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- DIRECTORIO TRABAJADORES -->
+  <section id="directorio">
+    <div class="section-label">Equipo</div>
+    <h2 class="section-title">Directorio de trabajadores</h2>
+    <div class="section-divider"></div>
+
+    <div class="workers-grid">
+
+      <div class="worker-card">
+        <div class="avatar av-red">MR</div>
+        <div class="worker-info">
+          <div class="worker-name">Marta Rech</div>
+          <div class="worker-role">CEO &amp; Fundadora</div>
+          <div class="worker-contact">
+            📧 <a href="mailto:marta.rech@rechdesigner.com">marta.rech@rechdesigner.com</a><br>
+            📞 +34 600 111 222
+          </div>
+        </div>
+      </div>
+
+      <div class="worker-card">
+        <div class="avatar av-blue">JL</div>
+        <div class="worker-info">
+          <div class="worker-name">Joan López</div>
+          <div class="worker-role">Director Creativo</div>
+          <div class="worker-contact">
+            📧 <a href="mailto:joan.lopez@rechdesigner.com">joan.lopez@rechdesigner.com</a><br>
+            📞 +34 600 222 333
+          </div>
+        </div>
+      </div>
+
+      <div class="worker-card">
+        <div class="avatar av-green">SG</div>
+        <div class="worker-info">
+          <div class="worker-name">Sara Gómez</div>
+          <div class="worker-role">Responsable RRHH</div>
+          <div class="worker-contact">
+            📧 <a href="mailto:sara.gomez@rechdesigner.com">sara.gomez@rechdesigner.com</a><br>
+            📞 +34 600 333 444
+          </div>
+        </div>
+      </div>
+
+      <div class="worker-card">
+        <div class="avatar av-purple">AM</div>
+        <div class="worker-info">
+          <div class="worker-name">Arnau Mas</div>
+          <div class="worker-role">Diseñador UX/UI</div>
+          <div class="worker-contact">
+            📧 <a href="mailto:arnau.mas@rechdesigner.com">arnau.mas@rechdesigner.com</a><br>
+            📞 +34 600 444 555
+          </div>
+        </div>
+      </div>
+
+      <div class="worker-card">
+        <div class="avatar av-amber">LF</div>
+        <div class="worker-info">
+          <div class="worker-name">Laura Ferrer</div>
+          <div class="worker-role">Responsable Vendes</div>
+          <div class="worker-contact">
+            📧 <a href="mailto:laura.ferrer@rechdesigner.com">laura.ferrer@rechdesigner.com</a><br>
+            📞 +34 600 555 666
+          </div>
+        </div>
+      </div>
+
+      <div class="worker-card">
+        <div class="avatar av-teal">PT</div>
+        <div class="worker-info">
+          <div class="worker-name">Pau Torrent</div>
+          <div class="worker-role">Marketing &amp; Social</div>
+          <div class="worker-contact">
+            📧 <a href="mailto:pau.torrent@rechdesigner.com">pau.torrent@rechdesigner.com</a><br>
+            📞 +34 600 666 777
+          </div>
+        </div>
+      </div>
+
+      <div class="worker-card">
+        <div class="avatar av-red" style="background:#8a3060;">IM</div>
+        <div class="worker-info">
+          <div class="worker-name">Irene Molina</div>
+          <div class="worker-role">Diseñadora Gráfica</div>
+          <div class="worker-contact">
+            📧 <a href="mailto:irene.molina@rechdesigner.com">irene.molina@rechdesigner.com</a><br>
+            📞 +34 600 777 888
+          </div>
+        </div>
+      </div>
+
+      <div class="worker-card">
+        <div class="avatar av-blue" style="background:#4a7030;">DV</div>
+        <div class="worker-info">
+          <div class="worker-name">David Vila</div>
+          <div class="worker-role">Responsable Compras</div>
+          <div class="worker-contact">
+            📧 <a href="mailto:david.vila@rechdesigner.com">david.vila@rechdesigner.com</a><br>
+            📞 +34 600 888 999
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DIRECTORIO CLIENTES -->
+  <section id="clientes">
+    <div class="section-label">CRM</div>
+    <h2 class="section-title">Directorio de clientes</h2>
+    <div class="section-divider"></div>
+
+    <div class="clients-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Empresa</th>
+            <th>Contacto</th>
+            <th>Email</th>
+            <th>Teléfono</th>
+            <th>Sector</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Grup Solà S.L.</strong></td>
+            <td>Carles Solà</td>
+            <td>c.sola@grupsola.cat</td>
+            <td>+34 93 100 2010</td>
+            <td>Retail</td>
+            <td><span class="badge badge-active">Activo</span></td>
+          </tr>
+          <tr>
+            <td><strong>Nexo Digital</strong></td>
+            <td>Ana Pérez</td>
+            <td>ana@nexodigital.es</td>
+            <td>+34 91 200 3030</td>
+            <td>Tecnología</td>
+            <td><span class="badge badge-active">Activo</span></td>
+          </tr>
+          <tr>
+            <td><strong>Arquitectura Viu</strong></td>
+            <td>Marc Puigdomènech</td>
+            <td>marc@arquitecturaviu.com</td>
+            <td>+34 93 350 4040</td>
+            <td>Arquitectura</td>
+            <td><span class="badge badge-active">Activo</span></td>
+          </tr>
+          <tr>
+            <td><strong>Farmàcia Roig</strong></td>
+            <td>Núria Roig</td>
+            <td>nuria@farmaroig.cat</td>
+            <td>+34 93 410 5050</td>
+            <td>Salud</td>
+            <td><span class="badge badge-prospect">Prospecto</span></td>
+          </tr>
+          <tr>
+            <td><strong>Hotel Blau</strong></td>
+            <td>Ferran Costa</td>
+            <td>f.costa@hotelblau.es</td>
+            <td>+34 972 600 6060</td>
+            <td>Hostelería</td>
+            <td><span class="badge badge-active">Activo</span></td>
+          </tr>
+          <tr>
+            <td><strong>Moda Barca</strong></td>
+            <td>Laia Esteve</td>
+            <td>laia@modabarca.com</td>
+            <td>+34 93 700 7070</td>
+            <td>Moda</td>
+            <td><span class="badge badge-inactive">Inactivo</span></td>
+          </tr>
+          <tr>
+            <td><strong>Consultoria Bages</strong></td>
+            <td>Jordi Casas</td>
+            <td>j.casas@cbages.cat</td>
+            <td>+34 93 820 8080</td>
+            <td>Consultoría</td>
+            <td><span class="badge badge-prospect">Prospecto</span></td>
+          </tr>
+          <tr>
+            <td><strong>Fleca Artesana</strong></td>
+            <td>Rosa Torras</td>
+            <td>info@flecaartesana.cat</td>
+            <td>+34 93 900 9090</td>
+            <td>Alimentación</td>
+            <td><span class="badge badge-active">Activo</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="site-footer">
+  <strong>RechDesigner</strong> · Intranet corporativa · Uso exclusivo del equipo interno<br>
+  © 2025 RechDesigner — Todos los derechos reservados
+</footer>
+
+</body>
+</html>
